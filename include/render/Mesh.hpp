@@ -9,9 +9,10 @@ public:
     Mesh(const Mesh&) = delete;
     Mesh& operator=(const Mesh&) = delete;
     void draw() const;
+
 private:
     unsigned buffers_[2]{};
     [[maybe_unused]] unsigned vertexArray_{}; // Desktop core profile only.
     int indexCount_{};
 };
-}
+} // namespace render

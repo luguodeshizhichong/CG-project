@@ -11,7 +11,8 @@ public:
     Shader& operator=(const Shader&) = delete;
     void use() const;
     int uniform(const char* name) const;
+
 private:
     unsigned program_{};
 };
-}
+} // namespace render

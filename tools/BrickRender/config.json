@@ -1,0 +1,7 @@
+{
+  "package": "cg.brick.rendercheck",
+  "label": "Brick Render",
+  "icon": "icon.png",
+  "launch": "launch.sh",
+  "description": "OpenGL ES rendering checks and 10 second benchmark"
+}

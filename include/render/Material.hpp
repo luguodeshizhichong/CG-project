@@ -1,5 +1,5 @@
 #pragma once
-#include "Primitive.hpp"
+#include "Geometry.hpp"
 #include "Texture.hpp"
 
 namespace render {
@@ -9,4 +9,4 @@ struct Material {
     // A named material from a Wavefront MTL file (Kd and BMP map_Kd).
     static Material load(const std::string& path, const std::string& name);
 };
-}
+} // namespace render

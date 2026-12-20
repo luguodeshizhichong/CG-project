@@ -8,10 +8,13 @@ public:
     ~Display();
     Display(const Display&) = delete;
     Display& operator=(const Display&) = delete;
+
     SDL_Window* window() const { return window_; }
+
     void present() const;
+
 private:
     SDL_Window* window_{};
     SDL_GLContext context_{};
 };
-}
+} // namespace render

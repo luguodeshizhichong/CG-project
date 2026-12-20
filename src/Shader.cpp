@@ -5,7 +5,7 @@
 
 namespace render {
 namespace {
-GLuint compile(GLenum type, const std::string& source) {
+void attachShader(GLuint program, GLenum type, const std::string& source) {
     GLuint shader = glCreateShader(type);
     const char* text = source.c_str();
     glShaderSource(shader, 1, &text, nullptr);
@@ -17,19 +17,19 @@ GLuint compile(GLenum type, const std::string& source) {
         std::string log(std::max(length, 1), '\0');
         glGetShaderInfoLog(shader, length, nullptr, log.data());
         glDeleteShader(shader);
-        throw std::runtime_error(std::string(type == GL_VERTEX_SHADER ? "Vertex shader: " : "Fragment shader: ") + log);
+        throw std::runtime_error(
+            std::string(type == GL_VERTEX_SHADER ? "Vertex shader: " : "Fragment shader: ") + log);
     }
-    return shader;
+    glAttachShader(program, shader);
+    glDeleteShader(shader); // The program retains the attached shader until deletion.
 }
-}
+} // namespace
+
 Shader::Shader(const std::string& vertexSource, const std::string& fragmentSource) {
     program_ = glCreateProgram();
     try {
-        for (auto type : {GL_VERTEX_SHADER, GL_FRAGMENT_SHADER}) {
-            auto shader = compile(type, type == GL_VERTEX_SHADER ? vertexSource : fragmentSource);
-            glAttachShader(program_, shader);
-            glDeleteShader(shader); // Released after this program releases its attachment.
-        }
+        attachShader(program_, GL_VERTEX_SHADER, vertexSource);
+        attachShader(program_, GL_FRAGMENT_SHADER, fragmentSource);
         glBindAttribLocation(program_, 0, "aPosition");
         glBindAttribLocation(program_, 1, "aNormal");
         glBindAttribLocation(program_, 2, "aUV");
@@ -47,11 +47,20 @@ Shader::Shader(const std::string& vertexSource, const std::string& fragmentSourc
         throw;
     }
 }
-Shader::~Shader() { glDeleteProgram(program_); }
-void Shader::use() const { glUseProgram(program_); }
+
+Shader::~Shader() {
+    glDeleteProgram(program_);
+}
+
+void Shader::use() const {
+    glUseProgram(program_);
+}
+
 int Shader::uniform(const char* name) const {
     int location = glGetUniformLocation(program_, name);
-    if (location < 0) throw std::runtime_error(std::string("Missing shader uniform: ") + name);
+    if (location < 0) {
+        throw std::runtime_error(std::string("Missing shader uniform: ") + name);
+    }
     return location;
 }
-}
+} // namespace render

@@ -14,8 +14,9 @@ public:
     static std::shared_ptr<Texture> loadBMP(const std::string& path);
     void update(int x, int y, int width, int height, const std::uint8_t* rgba);
     void bind() const;
+
 private:
     unsigned id_{};
     int width_, height_;
 };
-}
+} // namespace render
