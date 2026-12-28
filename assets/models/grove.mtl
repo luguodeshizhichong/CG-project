@@ -1,0 +1,56 @@
+newmtl lime
+Kd .41 .68 .215
+
+newmtl moss
+Kd .22 .52 .21
+
+newmtl soil
+Kd .64 .35 .22
+
+newmtl clay
+Kd .89 .56 .30
+
+newmtl slate
+Kd .34 .32 .43
+
+newmtl stone
+Kd .53 .49 .59
+
+newmtl dusk
+Kd .25 .24 .36
+
+newmtl bark
+Kd .45 .23 .18
+
+newmtl pine
+Kd .04 .40 .33
+
+newmtl jade
+Kd .06 .62 .44
+
+newmtl mint
+Kd .23 .77 .46
+
+newmtl petal
+Kd 1 .39 .28
+
+newmtl lemon
+Kd 1 .85 .29
+
+newmtl cream
+Kd 1 .91 .69
+
+newmtl ice
+Kd .25 .9 1
+
+newmtl water
+Kd .18 .58 .87
+
+newmtl grass
+Kd .32 .60 .17
+newmtl edge
+Kd 1.35 1.25 1
+newmtl amber
+Kd .91 .67 .35
+newmtl gold
+Kd 1.4 1.55 1.5
